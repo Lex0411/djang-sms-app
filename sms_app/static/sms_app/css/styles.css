@@ -1,0 +1,44 @@
+:root {
+  --app-primary: #2563eb;
+  --app-bg: #f4f6fb;
+}
+
+body {
+  background: var(--app-bg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main { flex: 1; }
+
+.app-navbar {
+  background: linear-gradient(90deg, #1e3a8a, var(--app-primary));
+}
+
+.card { border: none; border-radius: 0.75rem; }
+
+.btn-primary { background: var(--app-primary); border-color: var(--app-primary); }
+
+/* Character counter states */
+#char-counter.near-limit { color: #b45309 !important; }
+#char-counter.at-limit   { color: #dc2626 !important; font-weight: 600; }
+
+/* Message preview shaped like a phone SMS bubble */
+.sms-bubble {
+  display: inline-block;
+  max-width: 85%;
+  background: #e5e7eb;
+  color: #111827;
+  padding: 0.6rem 0.9rem;
+  border-radius: 1.1rem 1.1rem 1.1rem 0.25rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.stat-card .stat-number { font-size: 1.75rem; font-weight: 700; line-height: 1.1; }
+.stat-card .stat-label  { font-size: 0.85rem; color: #6b7280; }
+
+.message-cell { max-width: 320px; word-break: break-word; }
+
+.invalid-feedback { display: block; }
