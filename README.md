@@ -23,7 +23,7 @@ A Django web application that lets a user enter a recipient's phone number and a
 
 ## 2. Group members and responsibilities
 
-This project was completed **individually**, so all roles were handled by one member.
+
 
 | Member | Responsibilities |
 |---|---|
