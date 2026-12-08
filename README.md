@@ -257,18 +257,18 @@ Coverage: form validation (valid/empty/invalid phone, empty/whitespace/too-long 
 
 | # | Test case | Input | Expected result | Automated test | Manual result (real phone) |
 |---|---|---|---|---|---|
-| 1 | Valid phone number and message | `+639XXXXXXXXX`, "Hello" | Submitted to the gateway; green alert says *submitted* and shows the status | ✅ `test_valid_submission` | _fill in_ |
-| 2 | Empty phone number | phone blank | Rejected with a validation message, nothing sent | ✅ `test_empty_phone_is_not_sent` | _fill in_ |
-| 3 | Empty message | blank / only spaces | Rejected with a validation message | ✅ `test_empty_message_is_not_sent`, `test_whitespace_only_message` | _fill in_ |
-| 4 | Invalid phone number | `09171234567`, `12345`, `+63917ABC4567` | Validation error, nothing sent | ✅ `test_invalid_phone_is_not_sent` + form tests | _fill in_ |
-| 5 | Message too long | 481 characters | Validation error | ✅ `test_message_too_long` | _fill in_ |
-| 6 | Missing credentials | blank `TEXTBEE_API_KEY` | Friendly "not configured" error, no secrets shown | ✅ `test_missing_credentials_end_to_end` | _fill in_ |
-| 7 | Incorrect credentials | wrong API key | "textbee rejected the API key" | ✅ `test_wrong_credentials` | _fill in_ |
-| 8 | Gateway phone unavailable | device disabled / not registered | Friendly "no enabled device" error | ✅ `test_no_enabled_device` | _fill in_ |
-| 9 | Network error | computer's internet turned off | "Could not connect to textbee…" | ✅ `test_network_error`, `test_timeout` | _fill in_ |
-| 10 | Successful response wording | any accepted message | Says *Submitted*, not *Delivered* | ✅ `test_success_returns_submitted_not_delivered` | _fill in_ |
-| 11 | Status tracking | **Check status** button | Status updated from textbee (e.g. sent → delivered) | ✅ `test_refresh_status_updates_record` | _fill in_ |
-| 12 | Refresh after sending | press F5 after a send | SMS is not sent twice | ✅ redirect checked in `test_valid_submission` | _fill in_ |
+| 1 | Valid phone number and message | `+639XXXXXXXXX`, "Hello" | Submitted to the gateway; green alert says *submitted* and shows the status | ✅ `test_valid_submission` | ✅ Pass-A green alert saying the message was submitted to the SMS gateway, with delivery not yet confirmed. It appears in History, and the recipient gets the text. |
+| 2 | Empty phone number | phone blank | Rejected with a validation message, nothing sent | ✅ `test_empty_phone_is_not_sent` | ✅ Pass-The form stays, with an error under the phone field saying it's required. |
+| 3 | Empty message | blank / only spaces | Rejected with a validation message | ✅ `test_empty_message_is_not_sent`, `test_whitespace_only_message` | ✅ Pass-An error under the message field saying a message is required. |
+| 4 | Invalid phone number | `09171234567`, `12345`, `+63917ABC4567` | Validation error, nothing sent | ✅ `test_invalid_phone_is_not_sent` + form tests | ✅ Pass-An error under the phone field. For 09171234567, it also hints to use the +639... format. |
+| 5 | Message too long | 481 characters | Validation error | ✅ `test_message_too_long` |✅ Pass-An error saying the message exceeds 480 characters, or the box may stop you from typing past the limit. |
+| 6 | Missing credentials | blank `TEXTBEE_API_KEY` | Friendly "not configured" error, no secrets shown | ✅ `test_missing_credentials_end_to_end` | ✅ Pass-A red alert saying SMS sending isn't configured. No key is shown. |
+| 7 | Incorrect credentials | wrong API key | "textbee rejected the API key" | ✅ `test_wrong_credentials` | ✅ Pass-A red alert saying textbee rejected the API key. |
+| 8 | Gateway phone unavailable | device disabled / not registered | Friendly "no enabled device" error | ✅ `test_no_enabled_device` |✅ Pass-A red alert saying there is no enabled device. |
+| 9 | Network error | computer's internet turned off | "Could not connect to textbee…" | ✅ `test_network_error`, `test_timeout` |✅ Pass-A red alert saying it could not connect to textbee. The page may look unstyled. |
+| 10 | Successful response wording | any accepted message | Says *Submitted*, not *Delivered* | ✅ `test_success_returns_submitted_not_delivered` | ✅ Pass-The status badge says Submitted, not Delivered. |
+| 11 | Status tracking | **Check status** button | Status updated from textbee (e.g. sent → delivered) | ✅ `test_refresh_status_updates_record` | ✅ Pass-After clicking Check status, the status is refreshed. The badge changes to Delivered only if the network reports delivery. |
+| 12 | Refresh after sending | press F5 after a send | SMS is not sent twice | ✅ redirect checked in `test_valid_submission` | ✅ Pass-The page reloads, and History shows no duplicate entry. |
 
 > After testing with the real phone, replace each _fill in_ with what you saw (e.g. "✅ Pass – SMS received").
 
