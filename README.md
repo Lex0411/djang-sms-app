@@ -27,7 +27,8 @@ This project was completed **individually**, so all roles were handled by one me
 
 | Member | Responsibilities |
 |---|---|
-| **Alexia Sheen E. Cabase** | **Part 1 – Backend and SMS integration:** Django project setup (`sms_project` / `sms_app`), settings, URLs, environment-variable configuration, `.env.example` and `.gitignore`, SMS service layer (`services.py`), error handling, views.<br>| **Ivan T. Arrubio** |**Part 2 – Frontend, validation and extra features:** `SMSForm` validation, Bootstrap templates and CSS, character counter and preview, message history (model, page, admin), status tracking, automated tests, README. |
+| **Alexia Sheen E. Cabase** | **Part 1 – Backend and SMS integration:** Django project setup (`sms_project` / `sms_app`), settings, URLs, environment-variable configuration, `.env.example` and `.gitignore`, SMS service layer (`services.py`), error handling, views.<br>
+| **Ivan T. Arrubio** |**Part 2 – Frontend, validation and extra features:** `SMSForm` validation, Bootstrap templates and CSS, character counter and preview, message history (model, page, admin), status tracking, automated tests, README. |
 
 ---
 
