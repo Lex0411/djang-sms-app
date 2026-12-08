@@ -1,0 +1,62 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}SMS Sender{% endblock %} · Django SMS</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="{% static 'sms_app/css/styles.css' %}" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand-sm navbar-dark app-navbar mb-4">
+    <div class="container">
+      <a class="navbar-brand fw-semibold" href="{% url 'sms_app:send' %}">
+        <i class="bi bi-chat-dots-fill me-1"></i> SMS Sender
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav"
+              aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ms-auto">
+          {% with name=request.resolver_match.url_name %}
+          <li class="nav-item">
+            <a class="nav-link {% if name == 'send' %}active{% endif %}" href="{% url 'sms_app:send' %}">
+              <i class="bi bi-send"></i> Send SMS</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if name == 'history' %}active{% endif %}" href="{% url 'sms_app:history' %}">
+              <i class="bi bi-clock-history"></i> History</a>
+          </li>
+          {% endwith %}
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container pb-5">
+    {% if messages %}
+      {% for message in messages %}
+        <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show"
+             role="alert">
+          {% if message.tags == 'success' %}<i class="bi bi-check-circle-fill me-1"></i>
+          {% elif message.tags == 'error' %}<i class="bi bi-exclamation-triangle-fill me-1"></i>
+          {% else %}<i class="bi bi-info-circle-fill me-1"></i>{% endif %}
+          {{ message }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      {% endfor %}
+    {% endif %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="text-center text-muted small pb-4">
+    IT 120 · Django SMS application using textbee.dev
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
